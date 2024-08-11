@@ -1,0 +1,74 @@
+﻿@model RegistroViaticos.Models.DTODatosViaticos
+
+<link href="~/css/registro.css" rel="stylesheet" />
+
+<h4>Registrar Viaticos</h4>
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="RegistrarViaticos" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Clave" class="control-label"></label>
+                <select asp-for="Clave" class="form-control" asp-items="@(new SelectList(Model.CatalogoDirecciones,"Clave","Descripcion"))" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Oficio" class="control-label"></label>
+                <input asp-for="Oficio" class="form-control" placeholder="Ingresar número de oficio" required />
+                <span asp-validation-for="Oficio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaInicio" class="control-label"></label>
+                <input asp-for="FechaInicio" type="date" class="form-control" required />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaRecepcion" class="control-label"></label>
+                <input asp-for="FechaRecepcion" type="date" class="form-control" required />
+                <span asp-validation-for="FechaRecepcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Monto" class="control-label"></label>
+                <input asp-for="Monto" class="form-control" placeholder="0" type="number" step="0.01" required />
+                <span asp-validation-for="Monto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Capitulo" class="control-label"></label>
+                <select asp-for="Capitulo" class="form-control" asp-items="@(new SelectList(Model.CatalogoCapitulo,"Capitulo","Descripcion"))" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" placeholder="Ingresa una descripción" required />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Destino" class="control-label"></label>
+                <input asp-for="Destino" class="form-control" placeholder="Ingresa el destino" required/>
+                <span asp-validation-for="Destino" class="text-danger"></span>
+            </div>
+            <div class="form-group custom-file" style="margin-bottom:15px;">
+                <label asp-for="Archivo" class="control-label custom-file-label" id="uploadLabel"></label>
+                <input asp-for="Archivo" type="file" class="form-control-file custom-file-input" id="archivo" name="archivo" onchange="ActualizaNombreLabelU()">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Registrar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="Index">Regresar</a>
+</div>
+
+<script src="~/js/registro.js"></script>

@@ -1,0 +1,39 @@
+﻿form {
+    width: 50%;
+    margin-left: 25%;
+}
+
+h2 {
+    text-align: center;
+    margin: 20px 0px;
+    color: #b3845d;
+}
+
+h4 {
+    color: #b3845d;
+}
+body {
+    background-image: url('../img/fondoverde.jpg');
+    background-size: cover;
+}
+
+button.btn.btn-primary {
+    background: #9D2449;
+    border: solid #621132;
+}
+
+form {
+    background-color: white;
+    padding: 15px 10px;
+}
+
+.form-group {
+    padding: 0px 5px;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+    font-size: small;
+}
+}

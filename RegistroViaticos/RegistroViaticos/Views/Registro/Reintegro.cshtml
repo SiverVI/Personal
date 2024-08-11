@@ -1,0 +1,54 @@
+﻿@model RegistroViaticos.Models.DTODatosReintegro
+
+<link href="~/css/registro.css" rel="stylesheet" />
+
+<h4>Registro Reintegro</h4>
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="RegistrarReintegro" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="OficioViaticos" class="control-label"></label>
+                <select asp-for="OficioViaticos" class="form-control" asp-items="@(new SelectList(Model.CatalogoOficio))" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                </select>
+                <span asp-validation-for="OficioViaticos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Monto" class="control-label"></label>
+                <input asp-for="Monto" class="form-control" placeholder="0" type="number" step="0.01" required />
+                <span asp-validation-for="Monto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fecha" class="control-label"></label>
+                <input asp-for="Fecha" type="date" class="form-control" required />
+                <span asp-validation-for="Fecha" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Folio" class="control-label"></label>
+                <input asp-for="Folio" class="form-control" placeholder="Ingresa Folio" required/>
+                <span asp-validation-for="Folio" class="text-danger"></span>
+            </div>
+            <div class="form-group custom-file" style="margin-bottom:15px;">
+                <label asp-for="Archivo" class="control-label custom-file-label" id="uploadLabel"></label>
+                <input asp-for="Archivo" type="file" class="form-control-file custom-file-input" id="archivo" name="archivo" onchange="ActualizaNombreLabelU()">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Registrar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="Index">Regresar</a>
+</div>
+
+<script src="~/js/registro.js"></script>

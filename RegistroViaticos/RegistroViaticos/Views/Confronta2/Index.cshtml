@@ -1,0 +1,204 @@
+﻿@model IEnumerable<DTODatosConfronta>
+
+<link href="~/css/registro.css" rel="stylesheet" />
+<link href="~/css/confronta.css" rel="stylesheet" />
+
+<h4>Confronta</h4>
+
+<table id="masterTable" class="display table table-striped" style="background-color: white">
+    <thead>
+        <tr>
+            <th style="width: 20%;">@Html.DisplayNameFor(model => model.Oficio)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.MontoSolicitado)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.MontoComprobado)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.MontoReintegrado)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.MontoRecuperado)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.MontoFaltante)</th>
+            <th style="width: 15%;">@Html.DisplayNameFor(model => model.Estado)</th>
+            <th style="width: 15%;"></th>
+        </tr>
+        <tr id="searchRow">
+            <!-- Aquí se agregarán los filtros personalizados -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr data-oficio="@item.Oficio">
+                <td>@item.Oficio</td>
+                <td>@item.MontoSolicitado.ToString("C")</td>
+                <td>@item.MontoComprobado.ToString("C")</td>
+                <td>@item.MontoReintegrado.ToString("C")</td>
+                <td>@item.MontoRecuperado.ToString("C")</td>
+                <td>@item.MontoFaltante.ToString("C")</td>
+                <td>@item.Estado</td>
+                <td><button class="details-control">Detalles</button></td>                      
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* <h3>Details</h3> *@
+
+<table id="detailTable" class="display" style="display:none;">
+    <thead>
+        <tr>
+            <th>Identificador</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Detalles se cargan dinámicamente aquí -->
+    </tbody>
+</table>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var masterTable = $('#masterTable').DataTable({
+                "paging": true,        // Habilitar paginación
+                "pageLength": 10,      // Mostrar 10 filas por página
+                "lengthChange": false, // Deshabilitar el selector de cantidad de filas por página
+                "pagingType": "simple",// Tipo de paginación simple (anterior y siguiente)
+                "info": false,         // Ocultar información de la paginación
+                "searching": true      // Habilitar la búsqueda
+                
+            });
+
+            // Ocultar el campo de búsqueda global
+            $('.dataTables_filter').addClass('d-none');
+
+
+            // Crear selectores desplegables para filtros de monto
+            var selectTemplate = '<select class="form-control"><option value="">Filtrar...</option><option value="eq">Igual a</option><option value="lt">Menor que</option><option value="gt">Mayor que</option></select>';
+            $('#searchRow').append('<th>' + selectTemplate + '</th>'); // Monto Solicitado
+            $('#searchRow').append('<th>' + selectTemplate + '</th>'); // Monto Comprobado
+
+            // Inicializar selectores desplegables con Select2
+            $('#searchRow select').select2();
+
+            // Evento de cambio en los selectores desplegables
+            $('#searchRow select').on('change', function () {
+                var columnIdx = $(this).parent().index(); // Obtener el índice de la columna
+
+                var selectedValue = $(this).val();
+                var operator, searchValue;
+
+                switch (selectedValue) {
+                    case 'eq':
+                        operator = '=';
+                        searchValue = prompt('Ingrese el valor para igualar:');
+                        break;
+                    case 'lt':
+                        operator = '<';
+                        searchValue = prompt('Ingrese el valor para menor que:');
+                        break;
+                    case 'gt':
+                        operator = '>';
+                        searchValue = prompt('Ingrese el valor para mayor que:');
+                        break;
+                    default:
+                        operator = '';
+                        searchValue = '';
+                        break;
+                }
+
+                if (operator !== '' && searchValue !== null) {
+                    masterTable.column(columnIdx)
+                        .search(operator + ' ' + searchValue)
+                        .draw();
+                }
+            });
+
+            // Filtro personalizado para la columna de Oficio (contiene)
+            $('#searchRow').prepend('<th><input type="text" id="oficioFilter" placeholder="Filtrar Oficio..." /></th>');
+            $('#oficioFilter').on('keyup change', function () {
+                masterTable.column(0)
+                    .search($(this).val())
+                    .draw();
+            });
+
+            // Filtro personalizado para la columna de Estado (comienza con)
+            $('#searchRow').append('<th><input type="text" id="estadoFilter" placeholder="Filtrar Estado..." /></th>');
+            $('#estadoFilter').on('keyup change', function () {
+                masterTable.column(3)
+                    .search('^' + $(this).val(), true, false)
+                    .draw();
+            });
+
+            // // Agregar filas de búsqueda por columna
+            // $('#masterTable thead tr').clone(true).appendTo('#masterTable thead');
+            // $('#masterTable thead tr:eq(1) th').each(function (i) {
+            //     if (i < 7) {
+            //         var title = $(this).text();
+            //         $(this).html('<input type="text" style = "width: 100%;"/>');
+
+            //         $('input', this).on('keyup change', function () {
+            //             if (masterTable.column(i).search() !== this.value) {
+            //                 masterTable
+            //                     .column(i)
+            //                     .search(this.value)
+            //                     .draw();
+            //             }
+            //         });
+            //     }
+            //     else {
+            //         $('#searchRow').append('<th></th>'); // Añadir celda vacía para la última columna
+            //     }
+            // });
+
+            // // Agregar la funcionalidad de búsqueda personalizada
+            // $('#searchInput').on('keyup', function () {
+            //     masterTable.search($(this).val()).draw();
+            // });
+
+            var detailTable = $('#detailTable').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "data": "identificador" },
+                    { "data": "tipo" },
+                    { "data": "monto" },
+                    { "data": "fecha" }
+                ]
+            });
+
+            // Manejo del botón de detalles
+            $('#masterTable tbody').on('click', 'button.details-control', function () {
+                var tr = $(this).closest('tr');
+                var row = masterTable.row(tr);
+                var oficio = row.data()[0];
+
+                if (row.child.isShown()) {
+                    // Este row ya está abierto, cerrarlo
+                    row.child.hide();
+                    tr.removeClass('shown');
+                } else {
+                    // Cargar detalles usando Ajax
+                    $.ajax({
+                        url: '/Confronta2/ObtenerDetalles',
+                        type: 'GET',
+                        data: { oficio: oficio },
+                        success: function (data) {
+                            // Limpiar la tabla de detalles y agregar nuevos datos
+                            detailTable.clear().draw();
+                            detailTable.rows.add(data).draw();
+
+                            // Mostrar la tabla de detalles
+                            row.child($('#detailTable').show()).show();
+                            tr.addClass('shown');
+                        },
+                        error: function () {
+                            alert('Error al cargar detalles.');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

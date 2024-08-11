@@ -1,0 +1,52 @@
+﻿
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.form-group {
+    padding: 0px 5px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.custom-file-label::after {
+    content: "Elegir";
+}
+h4 {
+    color: #b3845d;
+    font-size: 22pt;
+    font-weight: bold;
+}
+
+h2 {
+    color: #b3845d;
+}
+
+h1 {
+    color: #b3845d;
+}
+form {
+    background-color: white;
+    padding: 15px 10px;
+}
+
+input.btn.btn-primary {
+    background: #9D2449;
+    border: solid #621132;
+}
+
+button.btn.btn-primary {
+    background: #9D2449;
+    border: solid #621132;
+}
+
+a {
+    color: aliceblue;
+}

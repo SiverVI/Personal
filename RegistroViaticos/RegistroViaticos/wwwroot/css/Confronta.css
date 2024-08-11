@@ -1,0 +1,18 @@
+﻿a {
+    color: darkslategray;
+}
+
+.pagination-container {
+    background: white;
+    padding: 5px;
+}
+
+.pagination {
+    margin-top: 10px; /* Ajusta el espacio superior */
+    margin-bottom: 10px; /* Ajusta el espacio inferior */
+}
+
+    .pagination > li > a,
+    .pagination > li > span {
+        padding: 6px 12px; /* Ajusta el espacio alrededor de cada enlace de página */
+    }

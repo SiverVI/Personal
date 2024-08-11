@@ -1,0 +1,51 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+<link href="~/css/registro.css" rel="stylesheet" />
+<script src="~/js/registro.js"></script>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
+{
+    @Html.AntiForgeryToken()
+}
+
+<div class="container">
+    <h2>Registro Solicitud Viáticos</h2>
+    <form style="margin-top:20px;" id="formRegistro" enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <label for="input1">No. Oficio</label>
+                <input type="number" step="1" class="form-control" id="oficio">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="input2">Monto</label>
+                <input type="number" step=".01" class="form-control" id="monto" min="0">
+            </div>
+            <div class="form-group col-md-6">
+                <label for="input3">Descripción</label>
+                <input type="text" class="form-control" id="descripcion">
+            </div>
+
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <label for="input4">Fecha de oficio</label>
+                <input type="date" class="form-control" id="fechaInicio">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="input5">Fecha de Recepción</label>
+                <input type="date" class="form-control" id="fechaRecepcion">
+            </div>
+            <div class="form-group col-md-3">
+                <label for="input6">Destino</label>
+                <input type="text" class="form-control" id="destino">
+            </div>
+        </div>
+        <div class="custom-file ">
+            <input type="file" accept="application/pdf" class="custom-file-input" id="customFileLang" lang="es" />
+            <label class="custom-file-label" for="customFileLang">Seleccionar Archivo</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:10px;" onclick="OnRegistrarViaticos()">Enviar</button>
+    </form>
+</div>

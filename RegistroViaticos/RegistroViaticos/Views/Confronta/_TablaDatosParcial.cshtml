@@ -1,0 +1,242 @@
+﻿@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<RegistroViaticos.Models.DTODatosConfronta>
+
+<table id="datosTable" class="table table-striped display" style="background:white;">
+    <thead>
+        <tr>
+            <th style="display:none">
+                @Html.DisplayNameFor(model => model[0].Oficio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].Oficio)
+                <div>
+                    <input type="text" class="form-control" id="oficioFilter" placeholder="Filtrar..." value="@ViewBag.OficioFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].MontoSolicitado)
+                <div>
+                    <select class="form-control" id="montoSolicitadoFilterOp">
+                        @switch (ViewBag.MontoSolicitadoFilterOp)
+                        {
+                            case "eq":
+                                <option value="eq" selected>=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "lt":
+                                <option value="eq">=</option>
+                                <option value="lt" selected>&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "gt":
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt" selected>&gt;</option>
+                                break;
+                            default:
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                        }
+                    </select>
+                    <input type="number" class="form-control" id="montoSolicitadoFilter" placeholder="Filtrar..." value="@ViewBag.MontoSolicitadoFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].MontoComprobado)
+                <div>
+                    <select class="form-control" id="montoComprobadoFilterOp">
+                        @switch (ViewBag.MontoComprobadoFilterOp)
+                        {
+                            case "eq":
+                                <option value="eq" selected>=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "lt":
+                                <option value="eq">=</option>
+                                <option value="lt" selected>&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "gt":
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt" selected>&gt;</option>
+                                break;
+                            default:
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                        }
+                    </select>
+                    <input type="number" class="form-control" id="montoComprobadoFilter" placeholder="Filtrar..." value="@ViewBag.MontoComprobadoFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].MontoReintegrado)
+                <div>
+                    <select class="form-control" id="montoReintegradoFilterOp">
+                        @switch (ViewBag.MontoReintegradoFilterOp)
+                        {
+                            case "eq":
+                                <option value="eq" selected>=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "lt":
+                                <option value="eq">=</option>
+                                <option value="lt" selected>&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "gt":
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt" selected>&gt;</option>
+                                break;
+                            default:
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                        }
+                    </select>
+                    <input type="number" class="form-control" id="montoReintegradoFilter" placeholder="Filtrar..." value="@ViewBag.MontoReintegradoFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].MontoRecuperado)
+                <div>
+                    <select class="form-control" id="montoRecuperadoFilterOp">
+                        @switch (ViewBag.MontoRecuperadoFilterOp)
+                        {
+                            case "eq":
+                                <option value="eq" selected>=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "lt":
+                                <option value="eq">=</option>
+                                <option value="lt" selected>&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "gt":
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt" selected>&gt;</option>
+                                break;
+                            default:
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                        }
+                    </select>
+                    <input type="number" class="form-control" id="montoRecuperadoFilter" placeholder="Filtrar..." value="@ViewBag.MontoRecuperadoFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].MontoFaltante)
+                <div>
+                    <select class="form-control" id="montoFaltanteFilterOp">
+                        @switch (ViewBag.MontoFaltanteFilterOp)
+                        {
+                            case "eq":
+                                <option value="eq" selected>=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "lt":
+                                <option value="eq">=</option>
+                                <option value="lt" selected>&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                            case "gt":
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt" selected>&gt;</option>
+                                break;
+                            default:
+                                <option value="eq">=</option>
+                                <option value="lt">&lt;</option>
+                                <option value="gt">&gt;</option>
+                                break;
+                        }
+                    </select>
+                    <input type="number" class="form-control" id="montoFaltanteFilter" placeholder="Filtrar..." value="@ViewBag.MontoFaltanteFilter" />
+                </div>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model[0].Estado)
+                <div>
+                    <input type="text" class="form-control" id="estadoFilter" placeholder="Filtrar..." value="@ViewBag.EstadoFilter" />
+                </div>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="display:none">@Html.DisplayFor(modelItem => item.Oficio)</td>
+                <td> @Html.ActionLink(item.Oficio, "Viaticos", routeValues: new { Oficio = item.Oficio })</td>
+                @* <td><a href=$"/Confronta/Viaticos?oficio =@item.Oficio">@Html.DisplayFor(modelItem => item.Oficio)</a>  @Html.ActionLink(item.Oficio, "Viaticos", routeValues: item.Oficio)</td> *@
+                <td>@Html.DisplayFor(modelItem => item.MontoSolicitado)</td>
+                <td>@Html.DisplayFor(modelItem => item.MontoComprobado)</td>
+                <td>@Html.DisplayFor(modelItem => item.MontoReintegrado)</td>
+                <td>@Html.DisplayFor(modelItem => item.MontoRecuperado)</td>
+                <td>@Html.DisplayFor(modelItem => item.MontoFaltante)</td>
+                <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+                <td><button class="details-control">Detalles</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<table id="detailTable" class="display" style="display:none;">
+    <thead>
+        <tr>
+            <th>Oficio/Folio</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>CLC</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Fecha CLC Pagada</th>
+            <th>Referencia Pago</th>
+            <th>Días Naturales</th>
+            <th>Archivo Adjunto</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Detalles se cargan dinámicamente aquí -->
+    </tbody>
+</table>
+
+<div class="text-right">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new
+        {
+            page,
+            oficioFilter = ViewBag.OficioFilter,
+            montoSolicitadoFilterOp = ViewBag.MontoSolicitadoFilterOp,
+            montoSolicitadoFilter = ViewBag.MontoSolicitadoFilter,
+            montoComprobadoFilterOp = ViewBag.MontoComprobadoFilterOp,
+            montoComprobadoFilter = ViewBag.MontoComprobadoFilter,
+            montoReintegradoFilterOp = ViewBag.MontoReintegradoFilterOp,
+            montoReintegradoFilter = ViewBag.MontoReintegradoFilter,
+            montoRecuperadoFilterOp = ViewBag.MontoRecuperadoFilterOp,
+            montoRecuperadoFilter = ViewBag.MontoRecuperadoFilter,
+            montoFaltanteFilterOp = ViewBag.MontoFaltanteFilterOp,
+            montoFaltanteFilter = ViewBag.MontoFaltanteFilter,
+            estadoFilter = ViewBag.EstadoFilter
+        }), new PagedListRenderOptions
+{
+    Display = PagedListDisplayMode.IfNeeded,
+    LiElementClasses = new[] { "page-item" },
+    UlElementClasses = new[] { "pagination" },
+    MaximumPageNumbersToDisplay = 5,
+})
+</div>

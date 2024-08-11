@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Cambiar Contraseña";
+    Layout = "~/Views/Shared/_LayoutInicioSesion.cshtml";
+}
+
+<div class="container">
+    <h2>Cambio de contraseña</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+    <form id="changePasswordForm" method="post">
+        <div class="form-group">
+            <label for="nombre">Nombre Usuario:</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" required>
+        </div><div class="form-group">
+            <label for="contrasena">Contraseña Actual:</label>
+            <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+        </div>
+        <div class="form-group">
+            <label for="nuevaContrasena">Nueva Contraseña:</label>
+            <input type="password" class="form-control" id="nuevaContrasena" name="nuevaContrasena" required>
+        </div>
+        <div class="form-group">
+            <label for="confirmPassword">Confirmar Nueva Contraseña:</label>
+            <input type="password" class="form-control" id="confirmaContrasena" name="confirmaContrasena" required>
+            <div id="error-message" class="error"></div>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Cambiar Contraseña</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('changePasswordForm').addEventListener('submit', function(event) {
+        const newPassword = document.getElementById('nuevaContrasena').value;
+        const confirmPassword = document.getElementById('confirmaContrasena').value;
+        const errorMessage = document.getElementById('error-message');
+
+        if (newPassword !== confirmPassword) {
+            errorMessage.textContent = 'Las contraseñas no coinciden.';
+            event.preventDefault(); // Evita el envío del formulario
+        } else {
+            errorMessage.textContent = '';
+        }
+    });
+</script>

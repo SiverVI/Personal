@@ -1,0 +1,26 @@
+﻿@model IEnumerable<DTODatosRecuperado>
+
+
+<table>
+    <thead id="detailTable" class="display" style="display:none;">
+        <tr>
+            <th>@Html.DisplayNameFor(model=> model.Identificador)</th>
+            <th>@Html.DisplayNameFor(model=> model.Monto)</th>
+            <th>@Html.DisplayNameFor(model=> model.Fecha)</th>
+            <th>@Html.DisplayNameFor(model=> model.Tipo)</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+    </tbody>
+</table>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            var detailTable = $('#detailTable').DataTable({
+
+            })
+        })
+    </script>
+}
