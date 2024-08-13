@@ -96,24 +96,24 @@ namespace RegistroViaticos.Infraestructura.ContextoUsuario
             return Obtener(param).First();
         }
 
-        public Usuario Obtener(CorreoElectronico correoElectronico)
+        public Usuario? Obtener(CorreoElectronico correoElectronico)
         {
             Dictionary<string, object> param = new Dictionary<string, object>()
             {
                 {"correo",correoElectronico.Valor }
             };
 
-            return Obtener(param).First();
+            return Obtener(param).FirstOrDefault();
         }
 
-        public Usuario Obtener(string nombre)
+        public Usuario? Obtener(string nombre)
         {
             Dictionary<string, object> param = new Dictionary<string, object>()
             {
                 {"nombre", nombre }
             };
 
-            return Obtener(param).First();
+            return Obtener(param).FirstOrDefault();
         }
 
         private Usuario Mapeo(DTOUsuario dto)

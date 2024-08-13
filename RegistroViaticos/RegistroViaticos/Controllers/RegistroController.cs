@@ -33,32 +33,22 @@ namespace RegistroViaticos.Controllers
             if (Usuario == null)
                 return RedirectToAction("Login", "InicioSesion");
 
-            var model = new DTODatosViaticos
-            {
-                CatalogoDirecciones = servicioCatalogos.ObtenerDirecciones(),
-                CatalogoCapitulo = servicioCatalogos.ObtenerCapitulos(),
-            };
 
-            ViewBag.Mensaje = Mensaje;
+            ViewBag.Direcciones = servicioCatalogos.ObtenerDirecciones();
+            ViewBag.Capitulo = servicioCatalogos.ObtenerCapitulos();
 
-            return View(model);
+            return View();
         }
 
-        public IActionResult Comprobacion(string? mensaje = null)
+        public IActionResult Comprobacion()
         {
             if (Usuario == null)
                 return RedirectToAction("Login", "InicioSesion");
 
-            var catalogoOficio = servicioViaticos.ObtenerNoViaticos();
-            var model = new DTODatosComprobante()
-            {
-                CatalogoOficio = catalogoOficio,
-                CatalogoDirecciones = servicioCatalogos.ObtenerDirecciones()
-            };
+            ViewBag.Direcciones = servicioCatalogos.ObtenerDirecciones();
+            ViewBag.Oficios = servicioViaticos.ObtenerNoViaticos();
 
-            ViewBag.Mensaje = mensaje;
-
-            return View(model);
+            return View();
         }
 
         public IActionResult Reintegro()
@@ -66,20 +56,13 @@ namespace RegistroViaticos.Controllers
             if (Usuario == null)
                 return RedirectToAction("Login", "InicioSesion");
 
+            ViewBag.Oficios = servicioViaticos.ObtenerNoViaticos();
 
-            var catalogoOficio = servicioViaticos.ObtenerNoViaticos();
-            var model = new DTODatosReintegro()
-            {
-                CatalogoOficio = catalogoOficio
-            };
-
-            ViewBag.Mensaje = Mensaje;
-
-            return View(model);
+            return View();
         }
 
         [HttpPost]
-        public IActionResult RegistrarComprobacion(DTODatosComprobante model)
+        public IActionResult Comprobacion(DTODatosComprobante model)
         {
             string oficio = $"{model.Clave}{model.NoOficio}/{DateTime.Now.Year}";
             string oficioArea = $"{model.ClaveArea}{model.NoOficioArea}/{DateTime.Now.Year}";
@@ -92,13 +75,15 @@ namespace RegistroViaticos.Controllers
 
             servicioComprobante.Agregar(comprobante);
 
-            string mensaje = "Comprobante registrado con éxito";
+            ViewBag.Direcciones = servicioCatalogos.ObtenerDirecciones();
+            ViewBag.Oficios = servicioViaticos.ObtenerNoViaticos();
+            ViewBag.Mensaje = "Comprobante registrado con éxito";
 
-            return RedirectToAction("Comprobacion", new { mensaje });
+            return View();
         }
 
         [HttpPost]
-        public IActionResult RegistrarReintegro(DTODatosReintegro model)
+        public IActionResult Reintegro(DTODatosReintegro model)
         {
             Guid id = Guid.NewGuid();
             string rutaArchivo = model.Archivo != null ?
@@ -109,13 +94,15 @@ namespace RegistroViaticos.Controllers
 
             servicioReintegro.Agregar(reintegro);
 
-            Mensaje = "Reitegro registrado con éxito";
+            ViewBag.Oficios = servicioViaticos.ObtenerNoViaticos();
+            ViewBag.Mensaje = "Reintegro registrado con éxito";
 
-            return RedirectToAction("Reintegro");
+
+            return View();
         }
 
         [HttpPost]
-        public IActionResult RegistrarViaticos(DTODatosViaticos model)
+        public IActionResult Index(DTODatosViaticos model)
         {
             var catalogoDireccion = servicioCatalogos.ObtenerDirecciones();
             Guid direccion = catalogoDireccion.First(x => x.Clave == model.Clave).Id;
@@ -129,9 +116,12 @@ namespace RegistroViaticos.Controllers
 
             servicioViaticos.Agregar(viaticos);
 
-            Mensaje = "Viaticos registrados con éxito";
+            ViewBag.Direcciones = servicioCatalogos.ObtenerDirecciones();
+            ViewBag.Capitulo = servicioCatalogos.ObtenerCapitulos();
 
-            return RedirectToAction("Index");
+            ViewBag.Mensaje = "Viaticos registrados con éxito";
+
+            return View();
         }
 
         [HttpPost]

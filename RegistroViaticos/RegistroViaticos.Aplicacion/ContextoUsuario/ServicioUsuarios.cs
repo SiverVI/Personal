@@ -23,15 +23,18 @@ namespace RegistroViaticos.Aplicacion.ContextoUsuario
             return true;
         }
 
-        public Usuario ObtenerUsuario(string nombre, string contrasena)
+        public Usuario? ObtenerUsuario(string nombre, string contrasena)
         {
             var contrasenaHash = CalcularHash(contrasena);
+
+
             var usuario = repositorioUsuario.Obtener(nombre);
 
-            if (contrasenaHash != usuario.Contrasena)
-                throw new UnauthorizedAccessException("Usuario o contraseña incorrectos.");
-
+            if (usuario == null || contrasenaHash != usuario.Contrasena)
+                throw new UnauthorizedAccessException("Usuario o contraseña incorrectos");
             return usuario;
+
+
         }
 
         private string CalcularHash(string contrasena)
