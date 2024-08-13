@@ -12,11 +12,11 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="RegistrarViaticos" method="post" enctype="multipart/form-data">
+        <form method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Clave" class="control-label"></label>
-                <select asp-for="Clave" class="form-control" asp-items="@(new SelectList(Model.CatalogoDirecciones,"Clave","Descripcion"))" required>
+                <select asp-for="Clave" class="form-control" asp-items="@(new SelectList(ViewBag.Direcciones,"Clave","Descripcion"))" required>
                     <option value="" selected disabled>Selecciona una opción</option>
                 </select>
             </div>
@@ -42,7 +42,7 @@
             </div>
             <div class="form-group">
                 <label asp-for="Capitulo" class="control-label"></label>
-                <select asp-for="Capitulo" class="form-control" asp-items="@(new SelectList(Model.CatalogoCapitulo,"Capitulo","Descripcion"))" required>
+                <select asp-for="Capitulo" class="form-control" asp-items="@(new SelectList(ViewBag.Capitulo,"Capitulo","Descripcion"))" required>
                     <option value="" selected disabled>Selecciona una opción</option>
                 </select>
             </div>
