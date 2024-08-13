@@ -72,4 +72,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=InicioSesion}/{action=Login}/{id?}");
 
+// Configura para escuchar en todas las interfaces de red
+app.Urls.Add("https://*:7100");
+
 app.Run();
